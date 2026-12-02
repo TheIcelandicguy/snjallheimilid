@@ -49,10 +49,6 @@ section.alt { background: color-mix(in srgb, var(--alt) 65%, var(--sky-soft)); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 16px 0; }
 .card { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--sky); border-radius: 12px; padding: 18px; min-width: 0; }
 .card p:last-child { margin-bottom: 0; }
-.example { margin-top: 12px; }
-.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
-.facts dt { color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; }
-.facts dd { margin: 2px 0 0; font-weight: 600; }
 
 .steps { counter-reset: s; list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 12px; }
 .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 12px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
