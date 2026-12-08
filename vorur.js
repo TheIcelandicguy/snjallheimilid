@@ -161,8 +161,10 @@
   const q = new URLSearchParams(location.search);
   for (const b of boxes) b.checked = (q.get(b.name) || '').split(',').includes(b.value);
   const [bl, bf, bs] = (q.get('box') || '').split(':');
-  if (data.sizes[bl] && data.sizes[bl][bf] && bs) {
-    const slots = bs.split(',').map((k) => (k === '-' ? '' : k)).slice(0, Math.max(...data.sizes[bl][bf]));
+  // only a line and a colour the lists themselves name: a word like __proto__ finds something in every object, and the script stopped on it
+  const own = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k), sz = own(data.sizes, bl) && own(data.sizes[bl], bf) ? data.sizes[bl][bf] : null;
+  if (Array.isArray(sz) && sz.length && bs) {
+    const slots = bs.split(',').map((k) => (k === '-' ? '' : k)).slice(0, Math.max(...sz));
     if (slots.some(Boolean) && slots.every((k) => !k || (cardOf(bl, k) && cardOf(bl, k).fits.includes(bf)))) { box.line = bl; box.fit = bf; box.slots = slots; }
   }
   pv.classList.add('js');

@@ -41,7 +41,7 @@ def plain(s):
 def needs(s):
     """A text that is words, not a number, a symbol or a name that stays the same in every language."""
     t = plain(s)
-    if re.fullmatch(r'[\w.+-]+@[\w.-]+', t) or t.startswith('default-src '):  # an e-mail address and the Content-Security-Policy stand as they are
+    if re.fullmatch(r'[\w.+-]+@[\w.-]+', t) or t.startswith('default-src ') or re.fullmatch(r'https://[\w./-]+', t):  # an e-mail address, the Content-Security-Policy and a web address stand as they are
         return False
     return bool(t) and bool(re.search(r'[A-Za-zÀ-ÿÞþÐðÆæÖö]{2}', t)) and '=' not in t and t not in ('Snjallheimilið', 'GitHub', 'Akureyri', 'Snjallheimilið · Akureyri', 'IS', 'EN', 'ES', 'PL', 'website', 'Íslenska', 'English', 'Español', 'Polski')
 
