@@ -64,7 +64,7 @@ def page_fails(name, text, want):
     return out
 
 
-pages = ['index.html', 'vorur.html'] + [f'{lang}/{p}' for lang in ('en', 'es', 'pl') for p in ('index.html', 'vorur.html')]
+pages = ['index.html', 'vorur.html'] + [f'{lang}/{p}' for lang in ('en',) for p in ('index.html', 'vorur.html')]
 texts = {p: (ROOT / p).read_text(encoding='utf-8').replace('\r\n', '\n') for p in pages}
 first = CSP_RE.search(texts['index.html'])
 for p in pages:

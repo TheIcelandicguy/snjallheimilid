@@ -5,7 +5,7 @@
    The contact form posts JSON to Formspree (same form as the estimate page, another subject). */
 const AETLUN = 'https://aetlun.snjallheimilid.is/quick.html';
 const FORM = 'mjyypvge';
-// the page's language: tools/i18n.py writes en/, es/ and pl/ copies of index.html and puts the few strings this script
+// the page's language: tools/i18n.py writes the en/ copy of index.html and puts the few strings this script
 // shows into them as JSON (#i18n, data and not script: the page's Content-Security-Policy runs no script written in the
 // page); Icelandic is the source and needs no table
 const I18N = JSON.parse((document.getElementById('i18n') || {}).textContent || 'null');
