@@ -119,7 +119,7 @@ def build():
     n_fit = {f: sum(1 for c in cs if f in c[3]) for f, _n in FITS}
     n_cat = {c: sum(1 for x in cs if CAT_OF[x[2]] == c) for c, _n, _k in CATS}
     n_smart = sum(1 for c in cs if c[2] in SMART)
-    alt = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{HOST}{"" if lang == "is" else lang + "/"}vorur.html">\n' for lang in ('is', 'en', 'es', 'pl')) + f'<link rel="alternate" hreflang="x-default" href="{HOST}vorur.html">\n'
+    alt = ''.join(f'<link rel="alternate" hreflang="{lang}" href="{HOST}{"" if lang == "is" else lang + "/"}vorur.html">\n' for lang in ('is', 'en')) + f'<link rel="alternate" hreflang="x-default" href="{HOST}vorur.html">\n'
     out = [f'''<!doctype html>
 <html lang="is">
 <head>
@@ -143,7 +143,7 @@ def build():
       <a href="index.html#innlagnaefni">{T("fittings")}</a>
       <a href="index.html#samband">{T("contact")}</a>
     </nav>
-    <nav class="lang" aria-label="{T("langs")}"><a href="./vorur.html" lang="is" title="Íslenska">IS</a><a href="en/vorur.html" lang="en" title="English">EN</a><a href="es/vorur.html" lang="es" title="Español">ES</a><a href="pl/vorur.html" lang="pl" title="Polski">PL</a></nav>
+    <nav class="lang" aria-label="{T("langs")}"><a href="./vorur.html" lang="is" title="Íslenska">IS</a><a href="en/vorur.html" lang="en" title="English">EN</a></nav>
   </div>
 </header>
 

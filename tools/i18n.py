@@ -16,7 +16,7 @@ import re
 import sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-LANGS = ['en', 'es', 'pl']
+LANGS = ['en']  # owner 2026-12-08: Spanish and Polish are off the site until native speakers have read them; i18n/es.json and pl.json stay as the texts to review
 # the pages: index.html is written by hand, vorur.html by tools/products.py. A link from one to another stays inside the language's folder
 PAGES = ['index.html', 'vorur.html']
 HOST = 'https://snjallheimilid.is/'

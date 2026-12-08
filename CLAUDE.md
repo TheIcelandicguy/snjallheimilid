@@ -25,7 +25,7 @@ kept) are in `.claude/notes-private.md`, git-ignored, on the owner's machine.
   "Fyrirspurn af snjallheimilid.is"; the form posts JSON and shows the result in `#formMsg`; when sending fails the message
   ends in `MAIL`, the address to write to, as a link.
   Also the `#dagur` film player (see index.html above). `LANG` is the page's language: index.html is Icelandic; the
-  copies `en/index.html`, `es/index.html` and `pl/index.html` carry a JSON block with the id i18n (lang and the few strings site.js
+  copy `en/index.html` carries a JSON block with the id i18n (lang and the few strings site.js
   shows; data, not script), and site.js then takes the film and captions of that language and sends the estimate link with `?lang=`.
 - Content-Security-Policy (2026-11-27): every page states one in a meta tag. It allows the page's own files, the visit counter
   (its script and its request) and the form's post to Formspree, and nothing else; no script is written in a page, no handler
@@ -35,8 +35,8 @@ kept) are in `.claude/notes-private.md`, git-ignored, on the owner's machine.
   one states another policy, holds a script that script-src does not name (it prints the hash to write, should a script ever
   have to stand in a page), loads a script from another host without an integrity hash, or has a handler attribute. A new
   host (a font, a map, another form) must be added to the policy first, or the browser refuses it without a word on the page.
-- Languages (owner 2026-11-04: English, Spanish, Polish): `tools/i18n.py` writes the three copies of index.html from the Icelandic one,
-  every text node and text attribute (not svg, script, style) looked up in `i18n/en.json`, `i18n/es.json`, `i18n/pl.json`
+- Languages: Icelandic and English. Owner 2026-12-08: the Spanish and Polish pages (2026-11-04) are off the site until native speakers have read the texts; their pages and films are removed, the language list in `tools/i18n.py` is English alone, and `i18n/es.json`, `i18n/pl.json` and the two film timelines stay as the texts to review. `tools/i18n.py` writes the copy of index.html and vorur.html from the Icelandic one,
+  every text node and text attribute (not svg, script, style) looked up in `i18n/en.json`
   (Icelandic text -> translation; the hero svg's room names and circuit labels, the list in the script, are looked up in the same files); a text without a translation stops the build, `--dump` lists what index.html needs.
   Rerun it after any change to index.html. The header's `.lang` switch and the hreflang links are in index.html by hand.
   The film per language: `tools/film/timeline.en.json` (.es, .pl) carry the scene lines and the HUD's words (`labels`),
@@ -51,7 +51,7 @@ kept) are in `.claude/notes-private.md`, git-ignored, on the owner's machine.
 ## Rules
 - Text is the owner's voice: draft it, he approves. Never invent prices, certifications or claims about him.
   The electrical work on a house is done by a licensed electrician; the site says so and must keep saying so.
-- Icelandic first; the en / es / pl pages are written from it by `tools/i18n.py`, never by hand.
+- Icelandic first; the en pages are written from it by `tools/i18n.py`, never by hand.
 - This file is public: see the top.
 - Before ending a session: `python check_docs.py` (paths and ids named here must exist, and every page must fit its Content-Security-Policy), update this file, commit, push.
 
